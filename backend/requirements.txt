@@ -1,0 +1,28 @@
+# --- 데이터 처리 ---
+pandas>=2.2
+numpy>=1.26
+python-dotenv>=1.0
+
+# --- API 서버(단일 사용자 MVP) ---
+fastapi>=0.110         # REST API (수요예측·VoC 요약 서빙)
+uvicorn[standard]>=0.29  # ASGI 서버 (uvicorn app.main:app)
+
+# --- 수집(Collectors) ---
+requests>=2.32          # 네이버 데이터랩/검색 API, KATI 수출 수집
+pytrends>=4.9           # 구글 트렌드 (비공식, 2025-04 아카이브됨 → docs 02 참고)
+openpyxl>=3.1           # KATI 수출 xlsx 파싱(pandas read_excel 엔진)
+
+# --- 수요예측(Forecasting) ---
+skforecast>=0.14        # scikit-learn 호환 재귀 다단계 예측
+scikit-learn>=1.4
+lightgbm>=4.3           # gradient boosting 회귀기
+statsmodels>=0.14       # SARIMA 통계 베이스라인(forecaster.sarima_forecast)
+prophet>=1.1            # 계절성/휴일효과 베이스라인 (선택, 미설치 가능)
+
+# --- 시각화(선택) ---
+matplotlib>=3.8
+
+# --- VoC/감성분석(P2) ---
+anthropic>=0.49         # Claude aspect 추출(강제 tool use + 프롬프트 캐싱). 키 없으면 규칙 baseline 자동 대체
+# scrapy>=2.11          # 리뷰 크롤링(공식 API 우선, robots.txt·법적 고려 — docs/01 §2-1)
+# scrapy-playwright>=0.0.34
